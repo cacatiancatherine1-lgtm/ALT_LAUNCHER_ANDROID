@@ -91,15 +91,12 @@ class MainActivity : Activity() {
             background = rounded(panel)
             setPadding(12, 5, 12, 5)
         }
-        add(header, label("A", 30f, cyan, true), 42, 48)
-        add(header, label("ALT LAUNCHER", 17f, Color.WHITE, true), 155, 48)
-        add(header, label("│   Player   • Offline", 13f, Color.LTGRAY), 160, 48)
-        add(header, actionButton("Join Discord") {
-            Toast.makeText(this, "Discord link will be configured.", Toast.LENGTH_SHORT).show()
-        }, 125, 40)
+        add(header, label("A", 27f, cyan, true), 38, 46)
+        add(header, label("ALT LAUNCHER", 16f, Color.WHITE, true), 142, 46)
+        add(header, label("│   Player", 13f, Color.LTGRAY), 112, 46)
         val spacer = View(this)
         add(header, spacer, 0, 1, 1f)
-        add(header, label("● Rec     ▣     >_     ⟳", 14f), 205, 48)
+        add(header, label("● READY", 12f, cyan, true), 82, 46)
         add(root, header, ViewGroup.LayoutParams.MATCH_PARENT, 54)
 
         val body = row().apply { setPadding(0, 10, 0, 5) }
@@ -118,14 +115,11 @@ class MainActivity : Activity() {
                 else showHome()
             }, ViewGroup.LayoutParams.MATCH_PARENT, 67)
         }
-        add(body, left, 112, ViewGroup.LayoutParams.MATCH_PARENT)
+        add(body, left, 88, ViewGroup.LayoutParams.MATCH_PARENT)
 
         val center = column().apply {
             setPadding(12, 0, 12, 0)
-            background = GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                intArrayOf(Color.rgb(8, 15, 39), Color.rgb(10, 12, 34), Color.rgb(5, 24, 48))
-            ).apply { cornerRadius = 20f }
+            background = rounded(Color.rgb(7, 14, 34), line, 20f)
         }
         add(center, label("♛  Player", 17f, cyan, true), ViewGroup.LayoutParams.MATCH_PARENT, 42)
         add(center, SkinPreview(), ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f)
@@ -139,9 +133,9 @@ class MainActivity : Activity() {
             val title = item.substringAfter("\n")
             add(right, actionButton(item) {
                 showSimplePage(title.uppercase(), "$title tools will appear here.")
-            }, ViewGroup.LayoutParams.MATCH_PARENT, 78)
+            }, ViewGroup.LayoutParams.MATCH_PARENT, 72)
         }
-        add(body, right, 104, ViewGroup.LayoutParams.MATCH_PARENT)
+        add(body, right, 132, ViewGroup.LayoutParams.MATCH_PARENT)
         add(root, body, ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f)
 
         val bottom = row()
