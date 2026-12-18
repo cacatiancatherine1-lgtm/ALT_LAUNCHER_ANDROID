@@ -38,11 +38,13 @@ class MainActivity : Activity() {
         showHome()
     }
 
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
     private fun rounded(color: Int, stroke: Int = line, radius: Float = 22f): GradientDrawable =
         GradientDrawable().apply {
             setColor(color)
-            cornerRadius = radius
-            setStroke(1, stroke)
+            cornerRadius = dp(radius.toInt()).toFloat()
+            setStroke(dp(1), stroke)
         }
 
     private fun label(value: String, size: Float, color: Int = Color.WHITE, bold: Boolean = false): TextView =
@@ -61,7 +63,7 @@ class MainActivity : Activity() {
             textSize = 13f
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
-            setPadding(7, 10, 7, 10)
+            setPadding(dp(5), dp(5), dp(5), dp(5))
             background = rounded(if (active) Color.rgb(42, 20, 112) else panel,
                 if (active) blue else line, 16f)
             setOnClickListener { onClick() }
@@ -78,31 +80,33 @@ class MainActivity : Activity() {
     }
 
     private fun add(parent: LinearLayout, child: View, width: Int, height: Int, weight: Float = 0f) {
-        parent.addView(child, LinearLayout.LayoutParams(width, height, weight))
+        val w = if (width > 0) dp(width) else width
+        val h = if (height > 0) dp(height) else height
+        parent.addView(child, LinearLayout.LayoutParams(w, h, weight))
     }
 
     private fun showHome() {
         val root = column().apply {
-            setPadding(12, 10, 12, 10)
+            setPadding(dp(8), dp(7), dp(8), dp(7))
             setBackgroundColor(bg)
         }
 
         val header = row().apply {
             background = rounded(panel)
-            setPadding(12, 5, 12, 5)
+            setPadding(dp(9), dp(3), dp(9), dp(3))
         }
-        add(header, label("A", 27f, cyan, true), 38, 46)
-        add(header, label("ALT LAUNCHER", 16f, Color.WHITE, true), 142, 46)
-        add(header, label("│   Player", 13f, Color.LTGRAY), 112, 46)
+        add(header, label("A", 27f, cyan, true), 34, 38)
+        add(header, label("ALT LAUNCHER", 16f, Color.WHITE, true), 136, 38)
+        add(header, label("│   Player", 13f, Color.LTGRAY), 90, 38)
         val spacer = View(this)
         add(header, spacer, 0, 1, 1f)
-        add(header, label("● READY", 12f, cyan, true), 82, 46)
-        add(root, header, ViewGroup.LayoutParams.MATCH_PARENT, 54)
+        add(header, label("● READY", 12f, cyan, true), 70, 38)
+        add(root, header, ViewGroup.LayoutParams.MATCH_PARENT, 44)
 
-        val body = row().apply { setPadding(0, 10, 0, 5) }
+        val body = row().apply { setPadding(0, dp(7), 0, dp(4)) }
         val left = column().apply {
             background = rounded(panel)
-            setPadding(5, 7, 5, 7)
+            setPadding(dp(4), dp(5), dp(4), dp(5))
         }
         listOf("⌂\nHome", "▱\nVersions", "✣\nMods", "♟\nAccounts", "⚙\nSettings").forEach { item ->
             val page = item.substringAfter("\n")
@@ -113,15 +117,15 @@ class MainActivity : Activity() {
                 else if (page == "Settings") showSettings()
                 else if (page == "Mods") showSimplePage("MODS", "Import and manage your Minecraft mods.")
                 else showHome()
-            }, ViewGroup.LayoutParams.MATCH_PARENT, 67)
+            }, ViewGroup.LayoutParams.MATCH_PARENT, 32)
         }
-        add(body, left, 88, ViewGroup.LayoutParams.MATCH_PARENT)
+        add(body, left, 60, ViewGroup.LayoutParams.MATCH_PARENT)
 
         val center = column().apply {
-            setPadding(12, 0, 12, 0)
+            setPadding(dp(8), 0, dp(8), 0)
             background = rounded(Color.rgb(7, 14, 34), line, 20f)
         }
-        add(center, label("♛  Player", 17f, cyan, true), ViewGroup.LayoutParams.MATCH_PARENT, 42)
+        add(center, label("♛  Player", 17f, cyan, true), ViewGroup.LayoutParams.MATCH_PARENT, 36)
         add(center, SkinPreview(), ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f)
         add(body, center, 0, ViewGroup.LayoutParams.MATCH_PARENT, 1f)
 
@@ -133,17 +137,17 @@ class MainActivity : Activity() {
             val title = item.substringAfter("\n")
             add(right, actionButton(item) {
                 showSimplePage(title.uppercase(), "$title tools will appear here.")
-            }, ViewGroup.LayoutParams.MATCH_PARENT, 72)
+            }, ViewGroup.LayoutParams.MATCH_PARENT, 39)
         }
-        add(body, right, 132, ViewGroup.LayoutParams.MATCH_PARENT)
+        add(body, right, 104, ViewGroup.LayoutParams.MATCH_PARENT)
         add(root, body, ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f)
 
         val bottom = row()
-        add(bottom, actionButton("$selectedVersion  ⌄") { showVersions() }, 155, 48)
+        add(bottom, actionButton("$selectedVersion  ⌄") { showVersions() }, 104, 40)
         add(bottom, actionButton("⌄") {
             selectedVersion = if (selectedVersion == "1.21.1") "1.21.4" else "1.21.1"
             showHome()
-        }, 52, 48)
+        }, 38, 40)
         add(bottom, actionButton("☷") {
             selectedLoader = if (selectedLoader == "Fabric") "Forge" else "Fabric"
             showHome()
@@ -151,25 +155,25 @@ class MainActivity : Activity() {
         add(bottom, actionButton("◆  $selectedLoader     │     Java 21") {
             selectedLoader = if (selectedLoader == "Fabric") "Forge" else "Fabric"
             showHome()
-        }, 220, 48)
+        }, 145, 40)
         val bottomSpace = View(this)
         add(bottom, bottomSpace, 0, 1, 1f)
         val play = TextView(this).apply {
             text = "▶   PLAY"
-            textSize = 24f
+            textSize = 20f
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
             background = GradientDrawable(
                 GradientDrawable.Orientation.LEFT_RIGHT,
                 intArrayOf(purple, blue)
-            ).apply { cornerRadius = 25f }
+            ).apply { cornerRadius = dp(22).toFloat() }
             setOnClickListener {
                 Toast.makeText(this@MainActivity, "Minecraft runtime is not connected yet.", Toast.LENGTH_LONG).show()
             }
         }
-        add(bottom, play, 250, 58)
-        add(root, bottom, ViewGroup.LayoutParams.MATCH_PARENT, 60)
+        add(bottom, play, 170, 46)
+        add(root, bottom, ViewGroup.LayoutParams.MATCH_PARENT, 50)
         setContentView(root)
     }
 
@@ -178,14 +182,14 @@ class MainActivity : Activity() {
         override fun onDraw(canvas: Canvas) {
             super.onDraw(canvas)
             val cx = width / 2f
-            val unit = (height / 10f).coerceAtMost(width / 8f).coerceAtLeast(8f)
+            val unit = (height / 8.5f).coerceAtMost(width / 8.5f).coerceAtLeast(dp(10).toFloat())
             fun block(x: Float, y: Float, w: Float, h: Float, color: Int) {
                 p.color = color
                 canvas.drawRect(x, y, x + w, y + h, p)
             }
             val top = height * .12f
             val skin = Color.rgb(235, 184, 151)
-            val black = Color.rgb(9, 11, 20)
+            val black = Color.rgb(19, 25, 39)
             val blueC = Color.rgb(0, 116, 255)
             block(cx-unit, top, unit*2, unit*2, black)
             block(cx-unit*.72f, top+unit*1.2f, unit*.55f, unit*.3f, blueC)
@@ -203,13 +207,13 @@ class MainActivity : Activity() {
     }
 
     private fun showVersions() {
-        val root = column().apply { setPadding(24, 18, 24, 18); setBackgroundColor(bg) }
+        val root = column().apply { setPadding(dp(18), dp(14), dp(18), dp(14)); setBackgroundColor(bg) }
         root.addView(label("VERSIONS", 24f, Color.WHITE, true))
         listOf("1.21.1", "1.21.4", "1.20.1").forEach { v ->
             root.addView(actionButton("Minecraft $v", selectedVersion == v) {
                 selectedVersion = v
                 showHome()
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 52).apply { setMargins(0, 6, 0, 6) })
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)).apply { setMargins(0, dp(5), 0, dp(5)) })
         }
         root.addView(actionButton("Back to Home") { showHome() })
         setContentView(root)
